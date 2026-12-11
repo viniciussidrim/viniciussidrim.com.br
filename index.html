@@ -122,6 +122,40 @@
             transform: translateY(-3px);
         }
 
+        .whatsapp-float {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background-color: #25D366;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            z-index: 60;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            color: #fff;
+            transform: translateY(-3px) scale(1.06);
+            box-shadow: 0 10px 26px rgba(37, 211, 102, 0.5);
+        }
+
+        @media (min-width: 768px) {
+            .whatsapp-float {
+                right: 28px;
+                bottom: 28px;
+                width: 62px;
+                height: 62px;
+                font-size: 2.05rem;
+            }
+        }
+
         .section {
             padding: 80px 0;
         }
@@ -159,17 +193,17 @@
         }
 
         .typewriter {
-            overflow: hidden;
+            display: inline-block;
             border-right: 3px solid var(--accent);
-            white-space: nowrap;
-            margin: 0 auto;
-            letter-spacing: .15em;
-            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+            padding-right: 4px;
+            animation: blink-caret .75s step-end infinite;
         }
 
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
+        /* Em telas largas, mantém o nome numa linha só (sem estourar no mobile) */
+        @media (min-width: 768px) {
+            .typewriter {
+                white-space: nowrap;
+            }
         }
 
         @keyframes blink-caret {
@@ -193,7 +227,7 @@
                 </div>
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="#home" class="nav-link text-gray-300 hover:text-white" data-i18n="nav.home">Home</a>
-                    <a href="#solucoes" class="nav-link text-gray-300 hover:text-white" data-i18n="nav.solutions">Soluções</a>
+                    <a href="#solucoes" class="nav-link text-gray-300 hover:text-white" data-i18n="nav.solutions">Atuação</a>
                     <a href="#about" class="nav-link text-gray-300 hover:text-white" data-i18n="nav.about">Sobre</a>
                     <a href="#skills" class="nav-link text-gray-300 hover:text-white" data-i18n="nav.skills">Habilidades</a>
                     <a href="#experience" class="nav-link text-gray-300 hover:text-white" data-i18n="nav.experience">Experiência</a>
@@ -212,7 +246,7 @@
             <div id="mobile-menu" class="md:hidden hidden bg-gray-900 mt-4 p-4 rounded-lg">
                 <div class="flex flex-col space-y-4">
                     <a href="#home" class="text-gray-300 hover:text-white" data-i18n="nav.home">Home</a>
-                    <a href="#solucoes" class="text-gray-300 hover:text-white" data-i18n="nav.solutions">Soluções</a>
+                    <a href="#solucoes" class="text-gray-300 hover:text-white" data-i18n="nav.solutions">Atuação</a>
                     <a href="#about" class="text-gray-300 hover:text-white" data-i18n="nav.about">Sobre</a>
                     <a href="#skills" class="text-gray-300 hover:text-white" data-i18n="nav.skills">Habilidades</a>
                     <a href="#experience" class="text-gray-300 hover:text-white" data-i18n="nav.experience">Experiência</a>
@@ -234,8 +268,8 @@
                     <p class="text-xl md:text-2xl mb-8 text-gray-300" data-i18n="hero.role">Engenheiro de Software — Infraestrutura Híbrida &amp; Modernização de Sistemas Legados</p>
                     <p class="text-gray-400 mb-10 max-w-lg" data-i18n="hero.description">Sustento sistemas críticos escritos há décadas — bancos Firebird, ERPs legados — e a infraestrutura moderna que promete substituí-los: AWS a fundo, Docker Swarm, Linux e automação em Go e JavaScript. A maioria dos times cloud-native não sabe lidar com legado; a maioria de quem sustenta legado não domina infra moderna. Eu transito nas duas pontas sem derrubar produção.</p>
                     <div class="flex flex-wrap gap-4">
-                        <a href="https://www.linkedin.com/in/viniciussidrim/" target="_blank" rel="noopener" class="btn-primary px-6 py-3 rounded-lg font-semibold" data-i18n="hero.ctaPrimary">Falar no LinkedIn</a>
-                        <a href="#solucoes" class="btn-secondary px-6 py-3 rounded-lg font-semibold" data-i18n="hero.ctaSecondary">O que eu resolvo</a>
+                        <a href="https://www.linkedin.com/in/viniciussidrim/" target="_blank" rel="noopener" class="btn-primary px-6 py-3 rounded-lg font-semibold" data-i18n="hero.ctaPrimary">Conectar no LinkedIn</a>
+                        <a href="#solucoes" class="btn-secondary px-6 py-3 rounded-lg font-semibold" data-i18n="hero.ctaSecondary">Áreas de atuação</a>
                     </div>
                 </div>
                 <div class="md:w-1/2 mt-10 md:mt-0 flex justify-center animate-on-scroll" style="animation-delay: 0.3s">
@@ -253,10 +287,10 @@
     <section id="solucoes" class="section bg-gradient">
         <div class="container mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-2"><span data-i18n="solutions.titlePrefix">O que eu </span><span class="accent" data-i18n="solutions.titleAccent">resolvo</span></h2>
+                <h2 class="text-3xl md:text-4xl font-bold mb-2"><span data-i18n="solutions.titlePrefix">Áreas de </span><span class="accent" data-i18n="solutions.titleAccent">Atuação</span></h2>
                 <div class="w-16 h-1 bg-accent mx-auto"></div>
                 <p class="text-gray-400 mt-4 max-w-2xl mx-auto" data-i18n="solutions.subtitle">
-                    Três frentes onde entrego valor real, sem promessas genéricas de agência.
+                    Três frentes onde atuo com profundidade técnica e foco em resultado.
                 </p>
             </div>
 
@@ -290,7 +324,7 @@
 
             <div class="flex flex-col md:flex-row items-center">
                 <div class="md:w-1/2 pr-0 md:pr-10 mb-10 md:mb-0 animate-on-scroll">
-                    <h3 class="text-2xl font-semibold mb-4" data-i18n="about.heading">Quem sou eu?</h3>
+                    <h3 class="text-2xl font-semibold mb-4" data-i18n="about.heading">Perfil Profissional</h3>
                     <p class="mb-4 text-gray-300" data-i18n="about.p1">
                         Sou <span class="accent font-semibold">Engenheiro de Software</span> especializado em infraestrutura híbrida: sustento sistemas críticos legados — bancos Firebird, ERPs antigos — e a stack moderna que promete substituí-los, com AWS a fundo, Docker Swarm e Linux no dia a dia. Sou a ponte entre os dois mundos.
                     </p>
@@ -437,7 +471,7 @@
                 <h2 class="text-3xl md:text-4xl font-bold mb-2"><span data-i18n="experience.titlePrefix">Experiência </span><span class="accent" data-i18n="experience.titleAccent">Profissional</span></h2>
                 <div class="w-16 h-1 bg-accent mx-auto"></div>
                 <p class="text-gray-400 mt-4 max-w-2xl mx-auto" data-i18n="experience.subtitle">
-                    Da modernização de legado à infraestrutura em produção — projetos reais, sem inflar números.
+                    Da modernização de legado à infraestrutura em produção — projetos e resultados reais.
                 </p>
             </div>
 
@@ -751,28 +785,12 @@
                 <h2 class="text-3xl md:text-4xl font-bold mb-2"><span data-i18n="contact.titlePrefix">Entre em </span><span class="accent" data-i18n="contact.titleAccent">Contato</span></h2>
                 <div class="w-16 h-1 bg-accent mx-auto"></div>
                 <p class="text-gray-400 mt-4 max-w-2xl mx-auto" data-i18n="contact.subtitle">
-                    Aberto a conversas técnicas, colaborações e oportunidades internacionais. Chame no LinkedIn ou mande uma mensagem.
+                    Aberto a conversas técnicas, colaborações e novas oportunidades. Fale comigo pelos canais abaixo.
                 </p>
             </div>
 
-            <div class="flex flex-col md:flex-row gap-10">
-                <div class="md:w-1/2 animate-on-scroll">
-                    <form onsubmit="enviarWhatsApp(event)" class="card p-6">
-                        <div class="mb-4">
-                            <label for="name" class="block text-sm font-medium text-gray-400 mb-1" data-i18n="contact.form.name">Nome</label>
-                            <input type="text" id="name" class="w-full p-3 rounded-lg" placeholder="Seu nome">
-                        </div>
-                        <div class="mb-6">
-                            <label for="message" class="block text-sm font-medium text-gray-400 mb-1" data-i18n="contact.form.message">Mensagem</label>
-                            <textarea id="message" rows="5" class="w-full p-3 rounded-lg" placeholder="Sua mensagem..."></textarea>
-                        </div>
-                        <button type="submit" class="btn-primary w-full py-3 px-4 rounded-lg font-semibold" data-i18n="contact.form.submit">
-                            Enviar Mensagem
-                        </button>
-                    </form>
-                </div>
-
-                <div class="md:w-1/2 animate-on-scroll" style="animation-delay: 0.2s">
+            <div class="max-w-2xl mx-auto">
+                <div class="animate-on-scroll">
                     <div class="card p-6 mb-6">
                         <h3 class="text-xl font-semibold mb-4" data-i18n="contact.infoTitle">Informações de Contato</h3>
                         <div class="space-y-4">
@@ -847,11 +865,17 @@
         </div>
     </footer>
 
+    <!-- Botão flutuante do WhatsApp -->
+    <a href="https://wa.me/5584996701411?text=Ol%C3%A1%20Vin%C3%ADcius!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20conversar."
+       class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
     <script>
         const i18n = {
             pt: {
                 'nav.home': 'Home',
-                'nav.solutions': 'Soluções',
+                'nav.solutions': 'Atuação',
                 'nav.about': 'Sobre',
                 'nav.skills': 'Habilidades',
                 'nav.experience': 'Experiência',
@@ -859,11 +883,11 @@
                 'hero.greeting': 'Olá, sou',
                 'hero.role': 'Engenheiro de Software — Infraestrutura Híbrida & Modernização de Sistemas Legados',
                 'hero.description': 'Sustento sistemas críticos escritos há décadas — bancos Firebird, ERPs legados — e a infraestrutura moderna que promete substituí-los: AWS a fundo, Docker Swarm, Linux e automação em Go e JavaScript. A maioria dos times cloud-native não sabe lidar com legado; a maioria de quem sustenta legado não domina infra moderna. Eu transito nas duas pontas sem derrubar produção.',
-                'hero.ctaPrimary': 'Falar no LinkedIn',
-                'hero.ctaSecondary': 'O que eu resolvo',
-                'solutions.titlePrefix': 'O que eu ',
-                'solutions.titleAccent': 'resolvo',
-                'solutions.subtitle': 'Três frentes onde entrego valor real, sem promessas genéricas de agência.',
+                'hero.ctaPrimary': 'Conectar no LinkedIn',
+                'hero.ctaSecondary': 'Áreas de atuação',
+                'solutions.titlePrefix': 'Áreas de ',
+                'solutions.titleAccent': 'Atuação',
+                'solutions.subtitle': 'Três frentes onde atuo com profundidade técnica e foco em resultado.',
                 'solutions.card1.title': 'Modernização de Sistemas Legados',
                 'solutions.card1.text': 'Bancos Firebird e ERPs que não podem parar. Modernizo camada por camada, sem big-bang rewrite e sem colocar a operação em risco.',
                 'solutions.card2.title': 'Infraestrutura em Produção',
@@ -872,7 +896,7 @@
                 'solutions.card3.text': 'Integrações entre ERP, CRM e gateways fiscais/bancários, eliminando processos manuais e conectando sistemas que nunca foram feitos para conversar entre si.',
                 'about.titlePrefix': 'Sobre ',
                 'about.titleAccent': 'Mim',
-                'about.heading': 'Quem sou eu?',
+                'about.heading': 'Perfil Profissional',
                 'about.p1': 'Sou Engenheiro de Software especializado em infraestrutura híbrida: sustento sistemas críticos legados — bancos Firebird, ERPs antigos — e a stack moderna que promete substituí-los, com AWS a fundo, Docker Swarm e Linux no dia a dia. Sou a ponte entre os dois mundos.',
                 'about.p2': 'No dia a dia trabalho com Go, PHP, TypeScript e Node.js no backend, PostgreSQL, MySQL e Firebird como bancos, e Docker Swarm, AWS e Hetzner como infraestrutura — sempre priorizando estabilidade acima de modismo.',
                 'about.p3': 'Atuei como líder técnico em projetos de Business Intelligence, chatbots e integrações externas, e hoje sustento infraestrutura de alta disponibilidade para sistemas que não podem cair.',
@@ -892,7 +916,7 @@
                 'skills.cloudDevopsTitle': 'Cloud, DevOps & Observabilidade',
                 'experience.titlePrefix': 'Experiência ',
                 'experience.titleAccent': 'Profissional',
-                'experience.subtitle': 'Da modernização de legado à infraestrutura em produção — projetos reais, sem inflar números.',
+                'experience.subtitle': 'Da modernização de legado à infraestrutura em produção — projetos e resultados reais.',
                 'experience.present': 'Presente',
                 'experience.fontti.role': 'Founder & Engenheiro de Software',
                 'experience.fontti.title': 'CRM com IA, Apps Financeiros e Landing Pages',
@@ -929,7 +953,7 @@
                 'projects.contingencia.text': 'Rotinas automáticas de contingência para falhas em webhooks, garantindo execução e liquidação de títulos bancários mesmo em cenários de indisponibilidade, orquestradas com Go e n8n.',
                 'contact.titlePrefix': 'Entre em ',
                 'contact.titleAccent': 'Contato',
-                'contact.subtitle': 'Aberto a conversas técnicas, colaborações e oportunidades internacionais. Chame no LinkedIn ou mande uma mensagem.',
+                'contact.subtitle': 'Aberto a conversas técnicas, colaborações e novas oportunidades. Fale comigo pelos canais abaixo.',
                 'contact.form.name': 'Nome',
                 'contact.form.message': 'Mensagem',
                 'contact.form.submit': 'Enviar Mensagem',
@@ -938,14 +962,14 @@
                 'contact.phone': 'Telefone',
                 'contact.location': 'Localização',
                 'contact.locationValue': 'Natal-RN | Brasil',
-                'contact.followTitle': 'Me Siga nas Redes',
+                'contact.followTitle': 'Redes',
                 'footer.tagline': 'Engenheiro de Software | Infraestrutura e Backend',
                 'footer.copyright': '© 2026 Vinícius Sidrim. Todos os direitos reservados.',
                 'meta.title': 'Vinícius Sidrim | Engenheiro de Software — Infra & Backend'
             },
             en: {
                 'nav.home': 'Home',
-                'nav.solutions': 'Solutions',
+                'nav.solutions': 'Expertise',
                 'nav.about': 'About',
                 'nav.skills': 'Skills',
                 'nav.experience': 'Experience',
@@ -953,11 +977,11 @@
                 'hero.greeting': "Hi, I'm",
                 'hero.role': 'Software Engineer — Hybrid Infrastructure & Legacy System Modernization',
                 'hero.description': "I keep decades-old critical systems running — Firebird databases, legacy ERPs — while owning the modern infrastructure meant to replace them: deep AWS, Docker Swarm, Linux, and automation in Go and JavaScript. Most cloud-native teams can't handle legacy; most people who maintain legacy don't master modern infra. I work both ends without taking production down.",
-                'hero.ctaPrimary': 'Talk on LinkedIn',
-                'hero.ctaSecondary': 'What I solve',
-                'solutions.titlePrefix': 'What I ',
-                'solutions.titleAccent': 'solve',
-                'solutions.subtitle': 'Three areas where I deliver real value — no generic agency promises.',
+                'hero.ctaPrimary': 'Connect on LinkedIn',
+                'hero.ctaSecondary': 'Areas of expertise',
+                'solutions.titlePrefix': 'Areas of ',
+                'solutions.titleAccent': 'Expertise',
+                'solutions.subtitle': 'Three areas where I work with deep technical expertise and a focus on results.',
                 'solutions.card1.title': 'Legacy System Modernization',
                 'solutions.card1.text': "Firebird databases and ERPs that can't go down. I modernize layer by layer — no big-bang rewrites, no risking the operation.",
                 'solutions.card2.title': 'Production Infrastructure',
@@ -966,7 +990,7 @@
                 'solutions.card3.text': 'ERP, CRM and fiscal/banking gateway integrations that remove manual work and connect systems never meant to talk to each other.',
                 'about.titlePrefix': 'About ',
                 'about.titleAccent': 'Me',
-                'about.heading': 'Who am I?',
+                'about.heading': 'Professional Profile',
                 'about.p1': "I'm a Software Engineer specialized in hybrid infrastructure: I keep legacy-critical systems running — Firebird databases, old ERPs — alongside the modern stack meant to replace them, with deep AWS, Docker Swarm and Linux day to day. I'm the bridge between both worlds.",
                 'about.p2': 'Day to day I work with Go, PHP, TypeScript and Node.js on the backend, PostgreSQL, MySQL and Firebird as databases, and Docker Swarm, AWS and Hetzner as infrastructure — always prioritizing stability over hype.',
                 'about.p3': "I've led technical teams on Business Intelligence, chatbot and third-party integration projects, and today I maintain high-availability infrastructure for systems that can't go down.",
@@ -986,7 +1010,7 @@
                 'skills.cloudDevopsTitle': 'Cloud, DevOps & Observability',
                 'experience.titlePrefix': 'Professional ',
                 'experience.titleAccent': 'Experience',
-                'experience.subtitle': 'From legacy modernization to production infrastructure — real projects, no inflated numbers.',
+                'experience.subtitle': 'From legacy modernization to production infrastructure — real projects and results.',
                 'experience.present': 'Present',
                 'experience.fontti.role': 'Founder & Software Engineer',
                 'experience.fontti.title': 'AI-Powered CRM, Finance Apps & Landing Pages',
@@ -1023,7 +1047,7 @@
                 'projects.contingencia.text': 'Automated contingency routines for webhook failures, ensuring execution and settlement of bank titles even during downtime, orchestrated with Go and n8n.',
                 'contact.titlePrefix': 'Get in ',
                 'contact.titleAccent': 'Touch',
-                'contact.subtitle': 'Open to technical conversations, collaborations and international opportunities. Reach out on LinkedIn or send a message.',
+                'contact.subtitle': 'Open to technical conversations, collaborations and new opportunities. Reach me through the channels below.',
                 'contact.form.name': 'Name',
                 'contact.form.message': 'Message',
                 'contact.form.submit': 'Send Message',
@@ -1032,7 +1056,7 @@
                 'contact.phone': 'Phone',
                 'contact.location': 'Location',
                 'contact.locationValue': 'Natal-RN | Brazil',
-                'contact.followTitle': 'Follow Me',
+                'contact.followTitle': 'Social',
                 'footer.tagline': 'Software Engineer | Infrastructure & Backend',
                 'footer.copyright': '© 2026 Vinícius Sidrim. All rights reserved.',
                 'meta.title': 'Vinícius Sidrim | Software Engineer — Infra & Backend'
@@ -1060,19 +1084,6 @@
             btn.addEventListener('click', () => applyLang(currentLang === 'pt' ? 'en' : 'pt'));
         });
         applyLang(currentLang);
-
-        // envio zap
-        function enviarWhatsApp(event) {
-            event.preventDefault();
-            const nome = document.getElementById('name').value;
-            const mesage = document.getElementById('message').value;
-            const numero = '5584996701411';
-
-            const mensagem = `Olá, Me chamo ${nome}, gostaria de conversar contigo sobre essa ideia: ${mesage}.`;
-            const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
-
-            window.open(url, '_blank');
-        }
 
         // Mobile menu toggle
         const menuBtn = document.getElementById('menu-btn');
